@@ -236,7 +236,7 @@ class Net(nn.Module):
         std = torch.as_tensor([0.229, 0.224, 0.225], device=device).reshape(1,1,3,1,1).to(images.dtype)
         images = images / 255.0
         images = (images - mean)/std
-        print("a0 torch.cuda.memory_allocated: %.1fGB"%(torch.cuda.memory_allocated(0)/1024/1024/1024))
+        # print("a0 torch.cuda.memory_allocated: %.1fGB"%(torch.cuda.memory_allocated(0)/1024/1024/1024))
 
         T_bak = T
         if stride is not None:
@@ -250,7 +250,7 @@ class Net(nn.Module):
         padder = InputPadder(images_.shape)
         images_ = padder.pad(images_)[0]
 
-        print("a1 torch.cuda.memory_allocated: %.1fGB"%(torch.cuda.memory_allocated(0)/1024/1024/1024))
+        # print("a1 torch.cuda.memory_allocated: %.1fGB"%(torch.cuda.memory_allocated(0)/1024/1024/1024))
         
         _, _, H_pad, W_pad = images_.shape # revised HW
         C, H8, W8 = self.dim*2, H_pad//8, W_pad//8
@@ -261,7 +261,7 @@ class Net(nn.Module):
 
         fmaps = self.get_fmaps(images_, B, T, sw, is_training).reshape(B,T,C,H8,W8)
         device = fmaps.device
-        print("a2 torch.cuda.memory_allocated: %.1fGB"%(torch.cuda.memory_allocated(0)/1024/1024/1024))
+        # print("a2 torch.cuda.memory_allocated: %.1fGB"%(torch.cuda.memory_allocated(0)/1024/1024/1024))
 
         fmap_anchor = fmaps[:,0]
 
@@ -285,11 +285,11 @@ class Net(nn.Module):
             if self.use_feats8:
                 full_feats8 = torch.zeros((B,T,C2,H_pad//8,W_pad//8), dtype=dtype, device=device)
             visits = np.zeros((T))
-            print("a3 torch.cuda.memory_allocated: %.1fGB"%(torch.cuda.memory_allocated(0)/1024/1024/1024))
+            # print("a3 torch.cuda.memory_allocated: %.1fGB"%(torch.cuda.memory_allocated(0)/1024/1024/1024))
 
             for ii, ind in enumerate(indices):
                 ara = np.arange(ind,ind+S)
-                print('ara', ara)
+                # print('ara', ara)
                 if ii < len(indices)-1:
                     next_ind = indices[ii+1]
                     next_ara = np.arange(next_ind,next_ind+S)
@@ -306,12 +306,12 @@ class Net(nn.Module):
                         feats8 = full_feats8[:,ara].reshape(B*(S),C2,H_pad//8,W_pad//8).detach()
                 else:
                     feats8 = None
-                print("a4 torch.cuda.memory_allocated: %.1fGB"%(torch.cuda.memory_allocated(0)/1024/1024/1024))
+                # print("a4 torch.cuda.memory_allocated: %.1fGB"%(torch.cuda.memory_allocated(0)/1024/1024/1024))
 
                 flow_predictions, visconf_predictions, flows8, visconfs8, feats8 = self.forward_window(
                     fmap_anchor, fmaps2, visconfs8, iters=iters, flowfeat=feats8, flows8=flows8,
                     is_training=is_training)
-                print("a5 torch.cuda.memory_allocated: %.1fGB"%(torch.cuda.memory_allocated(0)/1024/1024/1024))
+                # print("a5 torch.cuda.memory_allocated: %.1fGB"%(torch.cuda.memory_allocated(0)/1024/1024/1024))
 
                 unpad_flow_predictions = []
                 unpad_visconf_predictions = []
@@ -320,7 +320,7 @@ class Net(nn.Module):
                     unpad_flow_predictions.append(flow_predictions[i].reshape(B,S,2,H,W))
                     visconf_predictions[i] = padder.unpad(torch.sigmoid(visconf_predictions[i]))
                     unpad_visconf_predictions.append(visconf_predictions[i].reshape(B,S,2,H,W))
-                print("a6 torch.cuda.memory_allocated: %.1fGB"%(torch.cuda.memory_allocated(0)/1024/1024/1024))
+                # print("a6 torch.cuda.memory_allocated: %.1fGB"%(torch.cuda.memory_allocated(0)/1024/1024/1024))
 
                 full_flows[:,ara] = unpad_flow_predictions[-1].reshape(B,S,2,H,W)
                 full_flows8[:,ara] = flows8.reshape(B,S,2,H_pad//8,W_pad//8)
@@ -329,7 +329,7 @@ class Net(nn.Module):
                 if self.use_feats8:
                     full_feats8[:,ara] = feats8.reshape(B,S,C2,H_pad//8,W_pad//8)
                 visits[ara] += 1
-                print("a7 torch.cuda.memory_allocated: %.1fGB"%(torch.cuda.memory_allocated(0)/1024/1024/1024))
+                # print("a7 torch.cuda.memory_allocated: %.1fGB"%(torch.cuda.memory_allocated(0)/1024/1024/1024))
 
                 if is_training:
                     all_flow_preds.append(unpad_flow_predictions)
@@ -348,7 +348,7 @@ class Net(nn.Module):
                     full_visconfs8[:,idx] = full_visconfs8[:,nearest]
                     if self.use_feats8:
                         full_feats8[:,idx] = full_feats8[:,nearest]
-                print("a8 torch.cuda.memory_allocated: %.1fGB"%(torch.cuda.memory_allocated(0)/1024/1024/1024))
+                # print("a8 torch.cuda.memory_allocated: %.1fGB"%(torch.cuda.memory_allocated(0)/1024/1024/1024))
         else: # flow
 
             flows8 = torch.zeros((B,2,H_pad//8,W_pad//8), dtype=dtype, device=device)
@@ -370,7 +370,7 @@ class Net(nn.Module):
         if (not is_training) and (T > 2):
             full_flows = full_flows[:,:T_bak]
             full_visconfs = full_visconfs[:,:T_bak]
-        print("a9 torch.cuda.memory_allocated: %.1fGB"%(torch.cuda.memory_allocated(0)/1024/1024/1024))
+        # print("a9 torch.cuda.memory_allocated: %.1fGB"%(torch.cuda.memory_allocated(0)/1024/1024/1024))
             
         return full_flows, full_visconfs, all_flow_preds, all_visconf_preds
     
