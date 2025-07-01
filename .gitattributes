@@ -38,3 +38,11 @@ grasp_sponge_800.mp4 filter=lfs diff=lfs merge=lfs -text
 videos/butterfly_800.mp4 filter=lfs diff=lfs merge=lfs -text
 videos/ground-box-comp.mp4 filter=lfs diff=lfs merge=lfs -text
 videos/monkey_28.mp4 filter=lfs diff=lfs merge=lfs -text
+videos/apple.mp4 filter=lfs diff=lfs merge=lfs -text
+videos/backpack.mp4 filter=lfs diff=lfs merge=lfs -text
+videos/bear.mp4 filter=lfs diff=lfs merge=lfs -text
+videos/cat.mp4 filter=lfs diff=lfs merge=lfs -text
+videos/paragliding-launch.mp4 filter=lfs diff=lfs merge=lfs -text
+videos/paragliding.mp4 filter=lfs diff=lfs merge=lfs -text
+videos/pillow.mp4 filter=lfs diff=lfs merge=lfs -text
+videos/teddy.mp4 filter=lfs diff=lfs merge=lfs -text
