@@ -9,9 +9,9 @@ import cv2
 import torch.nn.functional as F
 EPS = 1e-6
 
-from skimage.color import (
-    rgb2lab, rgb2yuv, rgb2ycbcr, lab2rgb, yuv2rgb, ycbcr2rgb,
-    rgb2hsv, hsv2rgb, rgb2xyz, xyz2rgb, rgb2hed, hed2rgb)
+# from skimage.color import (
+#     rgb2lab, rgb2yuv, rgb2ycbcr, lab2rgb, yuv2rgb, ycbcr2rgb,
+#     rgb2hsv, hsv2rgb, rgb2xyz, xyz2rgb, rgb2hed, hed2rgb)
 
 def _convert(input_, type_):
     return {
