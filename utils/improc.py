@@ -38,7 +38,7 @@ def _generic_transform_sk_3d(transform, in_type='', out_type=''):
         return torch.stack(to_stack)
     return apply_transform
 
-hsv_to_rgb = _generic_transform_sk_3d(hsv2rgb)
+# hsv_to_rgb = _generic_transform_sk_3d(hsv2rgb)
 
 def flow2color(flow, clip=0.0):
     B, C, H, W = list(flow.size())
