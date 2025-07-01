@@ -903,6 +903,7 @@ with gr.Blocks() as demo:
                 apple = os.path.join(os.path.dirname(__file__), "videos", "apple.mp4")
                 grasp_sponge_800 = os.path.join(os.path.dirname(__file__), "videos", "grasp_sponge_800.mp4")
                 twist = os.path.join(os.path.dirname(__file__), "videos", "twist_800.mp4")
+                parrot = os.path.join(os.path.dirname(__file__), "videos", "parrot_800.mp4")
                 # dog = os.path.join(os.path.dirname(__file__), "videos", "dog.mp4")
                 bear = os.path.join(os.path.dirname(__file__), "videos", "bear.mp4")
                 paragliding_launch = os.path.join(os.path.dirname(__file__), "videos", "paragliding-launch.mp4")
@@ -911,7 +912,7 @@ with gr.Blocks() as demo:
                 pillow = os.path.join(os.path.dirname(__file__), "videos", "pillow.mp4")
                 teddy = os.path.join(os.path.dirname(__file__), "videos", "teddy.mp4")
                 backpack = os.path.join(os.path.dirname(__file__), "videos", "backpack.mp4")
-                gr.Examples(examples=[butterfly, groundbox, monkey, grasp_sponge_800, bear, apple, paragliding, paragliding_launch, cat, pillow, teddy, backpack, twist], 
+                gr.Examples(examples=[butterfly, parrot, groundbox, monkey, grasp_sponge_800, bear, apple, paragliding, paragliding_launch, cat, pillow, teddy, backpack, twist], 
                             inputs = [
                                 video_in
                             ],
