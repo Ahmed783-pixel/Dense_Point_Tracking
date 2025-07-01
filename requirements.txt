@@ -15,3 +15,4 @@ scikit-learn
 scikit-image
 einops
 transformers
+mediapy==1.2.2
