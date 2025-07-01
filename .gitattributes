@@ -47,3 +47,4 @@ videos/paragliding.mp4 filter=lfs diff=lfs merge=lfs -text
 videos/pillow.mp4 filter=lfs diff=lfs merge=lfs -text
 videos/teddy.mp4 filter=lfs diff=lfs merge=lfs -text
 videos/grasp_sponge_800.mp4 filter=lfs diff=lfs merge=lfs -text
+videos/groundbox_800.mp4 filter=lfs diff=lfs merge=lfs -text
