@@ -1,7 +1,6 @@
 numpy==1.26.4
 imageio==2.19.3
 imageio-ffmpeg==0.4.7
-tqdm
 gradio
 spaces
 matplotlib
@@ -11,8 +10,5 @@ torchvision==0.17.0
 albumentations
 pytorch-lightning==2.2.5
 opencv-python
-scikit-learn
-scikit-image
 einops
-transformers
 mediapy==1.2.2
