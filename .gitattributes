@@ -35,3 +35,6 @@ saved_model/**/* filter=lfs diff=lfs merge=lfs -text
 *tfevents* filter=lfs diff=lfs merge=lfs -text
 butterfly_800.mp4 filter=lfs diff=lfs merge=lfs -text
 grasp_sponge_800.mp4 filter=lfs diff=lfs merge=lfs -text
+videos/butterfly_800.mp4 filter=lfs diff=lfs merge=lfs -text
+videos/ground-box-comp.mp4 filter=lfs diff=lfs merge=lfs -text
+videos/monkey_28.mp4 filter=lfs diff=lfs merge=lfs -text
