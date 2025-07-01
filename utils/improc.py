@@ -2,7 +2,7 @@ import torch
 import numpy as np
 import utils.basic
 import utils.py
-from sklearn.decomposition import PCA
+# from sklearn.decomposition import PCA
 from matplotlib import cm
 import matplotlib.pyplot as plt
 import cv2
