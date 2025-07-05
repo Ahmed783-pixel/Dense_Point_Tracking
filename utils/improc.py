@@ -81,6 +81,7 @@ class ColorMap2d:
 
 def get_2d_colors(xys, H, W):
     N,D = xys.shape
+    xys = xys.copy()
     assert(D==2)
     bremm = ColorMap2d()
     xys[:,0] /= float(W-1)
