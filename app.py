@@ -950,11 +950,11 @@ with gr.Blocks() as demo:
             with gr.Row():
                 # rate_slider = gr.Slider(
                 #     minimum=1, maximum=16, value=1, step=1, label="Choose subsampling rate", interactive=False)
-                rate_radio = gr.Radio([1, 2, 4, 8, 16], value=1, label="Subsampling rate", interactive=False)
+                rate_radio = gr.Radio([1, 2, 4, 8, 16], value=2, label="Subsampling rate", interactive=False)
             with gr.Row():
                 cmap_radio = gr.Radio(["gist_rainbow", "rainbow", "jet", "turbo", "bremm"], value="gist_rainbow", label="Colormap", interactive=False)
             with gr.Row():
-                bkg_check = gr.Checkbox(value=True, label="Overlay tracks on video", interactive=False)
+                bkg_check = gr.Checkbox(value=False, label="Overlay tracks on video", interactive=False)
                 
             with gr.Row():
                 output_video = gr.Video(
@@ -1170,5 +1170,5 @@ with gr.Blocks() as demo:
 
     
 # demo.launch(show_api=False, show_error=True, debug=False, share=False)
-demo.launch(show_api=False, show_error=True, debug=False, share=True)
-# demo.launch(show_api=False, show_error=True, debug=False, share=False)
+# demo.launch(show_api=False, show_error=True, debug=False, share=True)
+demo.launch(show_api=False, show_error=True, debug=False, share=False)
