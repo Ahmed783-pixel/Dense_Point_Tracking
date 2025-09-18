@@ -609,6 +609,8 @@ def paint_video(video_preview, query_frame, video_fps, tracks, visibs, rate=1, s
     video_path = os.path.join(os.path.dirname(__file__), "tmp")
     video_file_path = os.path.join(video_path, video_file_name)
     os.makedirs(video_path, exist_ok=True)
+    for f in glob.glob(os.path.join(video_path, "*.jpg")):
+        os.remove(f)
     if False:
         mediapy.write_video(video_file_path, painted_video, fps=video_fps)
     else:
@@ -786,7 +788,7 @@ def track(
     tracks = traj_maps_e.permute(0,3,4,1,2).reshape(-1,T,2).numpy()
     visibs = visconf_maps_e.permute(0,3,4,1,2).reshape(-1,T,2)[:,:,0].numpy()
     confs = visconf_maps_e.permute(0,3,4,1,2).reshape(-1,T,2)[:,:,0].numpy()
-    # visibs = (visibs * confs) > 0.2 # N,T
+    # visibs = (visibs * confs) > 0.1 # N,T
     visibs = (confs) > 0.1 # N,T
     # visibs = (confs) > 0.1 # N,T
     
