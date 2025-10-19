@@ -412,7 +412,7 @@ PREVIEW_WIDTH = 1024 # Width of the preview video
 PREVIEW_HEIGHT = 1024
 # VIDEO_INPUT_RESO = (384, 512) # Resolution of the input video
 POINT_SIZE = 1 # Size of the query point in the preview video
-FRAME_LIMIT = 500 # Limit the number of frames to process
+FRAME_LIMIT = 512 # Limit the number of frames to process
 
 
 # def get_point(frame_num, video_queried_preview, query_points, query_points_color, query_count, evt: gr.SelectData):
