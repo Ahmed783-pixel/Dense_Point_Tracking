@@ -788,6 +788,7 @@ def track(
     
     # traj_maps_e = traj_maps_e[:,:,:,::2,::2] # subsample
     # visconf_maps_e = visconf_maps_e[:,:,:,::2,::2] # subsample
+    print('traj_maps_e', traj_maps_e.shape)
 
     tracks = traj_maps_e.permute(0,3,4,1,2).reshape(-1,T,2).numpy()
     visibs = visconf_maps_e.permute(0,3,4,1,2).reshape(-1,T,2)[:,:,0].numpy()
