@@ -1,0 +1,20 @@
+{
+  "video": "/home/ubuntu/myspace/Alltracker/videos/blood_environment_no_text.mp4",
+  "label_path": "/home/ubuntu/myspace/Alltracker/outputs/surgical_zero_shot/labels_blood_environment_no_text.png",
+  "checkpoint": "aharley/alltracker/alltracker.pth",
+  "start_frame": 0,
+  "frame_step": 1,
+  "fps": 24.0,
+  "reference_frame": 342,
+  "tracking_direction": "backward",
+  "frame_count": 343,
+  "output_fps": 24.0,
+  "export_stride": 2,
+  "visibility_threshold": 0.5,
+  "labels": {
+    "0": "ignore",
+    "1": "tissue",
+    "2": "instrument",
+    "3": "unclassified"
+  }
+}

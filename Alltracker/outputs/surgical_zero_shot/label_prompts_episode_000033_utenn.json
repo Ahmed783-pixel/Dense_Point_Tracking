@@ -1,0 +1,62 @@
+{
+  "video": "/home/ubuntu/myspace/Alltracker/videos/episode_000033_utenn.mp4",
+  "frame_index": 14,
+  "checkpoint": "/home/ubuntu/myspace/Alltracker/SAM_seg_weights/Curated400_checkpoint_26.pt",
+  "tissue_points": [
+    [
+      248,
+      295
+    ],
+    [
+      601,
+      194
+    ],
+    [
+      447,
+      266
+    ],
+    [
+      472,
+      68
+    ],
+    [
+      206,
+      196
+    ],
+    [
+      206,
+      375
+    ],
+    [
+      372,
+      360
+    ]
+  ],
+  "instrument_points": [
+    [
+      250,
+      62
+    ],
+    [
+      336,
+      131
+    ],
+    [
+      593,
+      398
+    ],
+    [
+      557,
+      374
+    ],
+    [
+      173,
+      42
+    ]
+  ],
+  "labels": {
+    "0": "unassigned",
+    "1": "tissue",
+    "2": "instrument"
+  }
+}

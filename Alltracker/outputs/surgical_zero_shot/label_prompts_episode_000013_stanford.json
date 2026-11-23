@@ -1,0 +1,98 @@
+{
+  "video": "/home/ubuntu/myspace/Alltracker/videos/episode_000013_stanford.mp4",
+  "frame_index": 220,
+  "checkpoint": "/home/ubuntu/myspace/Alltracker/SAM_seg_weights/Curated400_checkpoint_26.pt",
+  "tissue_points": [
+    [
+      391,
+      430
+    ],
+    [
+      345,
+      386
+    ],
+    [
+      557,
+      368
+    ],
+    [
+      488,
+      436
+    ],
+    [
+      327,
+      447
+    ],
+    [
+      445,
+      434
+    ],
+    [
+      552,
+      338
+    ],
+    [
+      503,
+      335
+    ],
+    [
+      319,
+      413
+    ],
+    [
+      353,
+      442
+    ]
+  ],
+  "instrument_points": [
+    [
+      391,
+      307
+    ],
+    [
+      421,
+      323
+    ],
+    [
+      595,
+      420
+    ],
+    [
+      576,
+      442
+    ],
+    [
+      651,
+      369
+    ],
+    [
+      682,
+      339
+    ],
+    [
+      730,
+      307
+    ],
+    [
+      755,
+      280
+    ],
+    [
+      345,
+      285
+    ],
+    [
+      310,
+      263
+    ],
+    [
+      360,
+      298
+    ]
+  ],
+  "labels": {
+    "0": "unassigned",
+    "1": "tissue",
+    "2": "instrument"
+  }
+}

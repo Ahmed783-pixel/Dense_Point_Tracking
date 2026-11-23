@@ -1,0 +1,102 @@
+{
+  "video": "/home/ubuntu/myspace/Alltracker/videos/blood_environment_no_text.mp4",
+  "frame_index": 342,
+  "checkpoint": "/home/ubuntu/myspace/Alltracker/SAM_seg_weights/Curated400_checkpoint_26.pt",
+  "tissue_points": [
+    [
+      665,
+      494
+    ],
+    [
+      1022,
+      521
+    ],
+    [
+      854,
+      604
+    ],
+    [
+      773,
+      606
+    ],
+    [
+      812,
+      715
+    ],
+    [
+      725,
+      733
+    ],
+    [
+      603,
+      668
+    ],
+    [
+      1065,
+      795
+    ],
+    [
+      897,
+      128
+    ],
+    [
+      1164,
+      857
+    ],
+    [
+      537,
+      484
+    ],
+    [
+      1206,
+      248
+    ]
+  ],
+  "instrument_points": [
+    [
+      391,
+      248
+    ],
+    [
+      311,
+      245
+    ],
+    [
+      353,
+      209
+    ],
+    [
+      343,
+      284
+    ],
+    [
+      1721,
+      528
+    ],
+    [
+      1757,
+      539
+    ],
+    [
+      1574,
+      606
+    ],
+    [
+      1819,
+      523
+    ],
+    [
+      460,
+      218
+    ],
+    [
+      306,
+      262
+    ]
+  ],
+  "labels": {
+    "0": "unselected",
+    "1": "tissue",
+    "2": "instrument"
+  }
+}

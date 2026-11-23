@@ -1,0 +1,106 @@
+{
+  "video": "/home/ubuntu/myspace/Alltracker/videos/episode_003022_cmr_surgical.mp4",
+  "frame_index": 1799,
+  "checkpoint": "/home/ubuntu/myspace/Alltracker/SAM_seg_weights/Curated400_checkpoint_26.pt",
+  "tissue_points": [
+    [
+      175,
+      453
+    ],
+    [
+      212,
+      536
+    ],
+    [
+      323,
+      550
+    ],
+    [
+      237,
+      324
+    ],
+    [
+      906,
+      101
+    ],
+    [
+      821,
+      150
+    ],
+    [
+      700,
+      173
+    ],
+    [
+      619,
+      125
+    ],
+    [
+      1058,
+      998
+    ],
+    [
+      976,
+      996
+    ],
+    [
+      1010,
+      1046
+    ],
+    [
+      1596,
+      465
+    ],
+    [
+      122,
+      651
+    ]
+  ],
+  "instrument_points": [
+    [
+      1629,
+      276
+    ],
+    [
+      1173,
+      584
+    ],
+    [
+      916,
+      653
+    ],
+    [
+      941,
+      731
+    ],
+    [
+      814,
+      665
+    ],
+    [
+      764,
+      826
+    ],
+    [
+      642,
+      819
+    ],
+    [
+      421,
+      913
+    ],
+    [
+      254,
+      908
+    ],
+    [
+      345,
+      1053
+    ]
+  ],
+  "labels": {
+    "0": "unassigned",
+    "1": "tissue",
+    "2": "instrument"
+  }
+}

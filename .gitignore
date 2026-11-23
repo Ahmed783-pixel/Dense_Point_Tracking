@@ -1,2 +1,6 @@
 *~
 *.pyc
+
+.venv/
+/Alltracker/SAM_seg_weights/
+/Alltracker/SAM_seg_weights.zip

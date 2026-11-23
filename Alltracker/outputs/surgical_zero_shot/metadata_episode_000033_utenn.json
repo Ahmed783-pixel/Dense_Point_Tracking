@@ -1,0 +1,19 @@
+{
+  "video": "/home/ubuntu/myspace/Alltracker/videos/episode_000033_utenn.mp4",
+  "label_path": "/home/ubuntu/myspace/Alltracker/outputs/surgical_zero_shot/labels_episode_000033_utenn.png",
+  "checkpoint": "aharley/alltracker/alltracker.pth",
+  "start_frame": 0,
+  "frame_step": 1,
+  "fps": 30.0,
+  "reference_frame": 14,
+  "tracking_direction": "backward",
+  "frame_count": 30,
+  "output_fps": 30.0,
+  "export_stride": 2,
+  "visibility_threshold": 0.5,
+  "labels": {
+    "0": "unassigned",
+    "1": "tissue",
+    "2": "instrument"
+  }
+}
