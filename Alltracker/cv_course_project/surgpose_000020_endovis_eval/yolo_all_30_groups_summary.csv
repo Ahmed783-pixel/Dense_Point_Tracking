@@ -1,0 +1,7 @@
+arm,landmark,intervals,scored,speed_MAE_mm_s,mean_vector_error_mm_s,endpoints_scored,mean_endpoint_error_px
+PSM1,jaw_a,30,1,71.92393422540577,73.68633478575485,1,16.25979574987733
+PSM1,jaw_b,30,1,76.01925748067302,77.72341304745056,1,28.86834433293122
+PSM1,jaw_midpoint,30,1,73.86749797116728,75.59384468363987,1,22.56231178206962
+PSM3,jaw_a,30,0,,,0,
+PSM3,jaw_b,30,0,,,0,
+PSM3,jaw_midpoint,30,0,,,0,
