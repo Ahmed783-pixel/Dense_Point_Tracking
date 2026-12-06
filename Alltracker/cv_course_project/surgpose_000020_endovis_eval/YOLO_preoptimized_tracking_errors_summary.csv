@@ -1,0 +1,7 @@
+Arm,Landmark,Intervals,Intervals scored,Speed MAE (mm/s),Mean velocity vector error (mm/s),Endpoints scored,Mean endpoint error (px)
+PSM1,jaw_a,2,2,63.028,64.863,2,32.802
+PSM1,jaw_b,2,2,73.908,76.370,2,43.216
+PSM1,jaw_midpoint,2,2,67.098,69.272,2,37.993
+PSM3,jaw_a,2,0,NaN,NaN,0,NaN
+PSM3,jaw_b,2,0,NaN,NaN,0,NaN
+PSM3,jaw_midpoint,2,0,NaN,NaN,0,NaN
