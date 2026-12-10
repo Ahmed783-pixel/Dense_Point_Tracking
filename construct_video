@@ -1,0 +1,53 @@
+python - <<'PY'
+from pathlib import Path
+import subprocess
+
+frames_dir = Path("~/Downloads/GraSP_30fps/case004_frames").expanduser()
+output = frames_dir.parent / "CASE004.mp4"
+
+# Index original JPEGs by their numeric frame IDs.
+frames = {}
+for path in frames_dir.rglob("*"):
+    if path.suffix.lower() in {".jpg", ".jpeg"} and path.stem.isdigit():
+        frame_id = int(path.stem)
+        if frame_id in frames:
+            raise SystemExit(f"Duplicate frame ID {frame_id}: {frames[frame_id]} and {path}")
+        frames[frame_id] = path
+
+if 0 not in frames:
+    raise SystemExit(f"Frame 0 was not found. Check the source folder: {frames_dir}")
+if output.exists():
+    raise SystemExit(f"Output already exists: {output}")
+
+total = max(frames) + 1
+print(f"Original JPEGs: {len(frames):,}")
+print(f"Missing indices to fill: {total - len(frames):,}")
+print(f"Output: {output}", flush=True)
+
+cmd = [
+    "ffmpeg", "-n", "-hide_banner", "-loglevel", "error", "-stats",
+    "-f", "image2pipe", "-framerate", "30", "-c:v", "mjpeg", "-i", "pipe:0",
+    "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p",
+    "-movflags", "+faststart", str(output),
+]
+
+with subprocess.Popen(cmd, stdin=subprocess.PIPE) as proc:
+    for frame_id in range(total):
+        if frame_id in frames:
+            jpeg = frames[frame_id].read_bytes()
+        proc.stdin.write(jpeg)  # Reuse the preceding JPEG for a missing index.
+    proc.stdin.close()
+    if proc.wait() != 0:
+        raise SystemExit("FFmpeg failed; the output may be incomplete.")
+
+# Verify the MP4 contains one frame for every original timeline index.
+encoded = int(subprocess.check_output([
+    "ffprobe", "-v", "error", "-select_streams", "v:0",
+    "-show_entries", "stream=nb_frames", "-of", "csv=p=0", str(output),
+], text=True).strip())
+
+if encoded != total:
+    raise SystemExit(f"Frame count mismatch: expected {total}, found {encoded}")
+
+print(f"Verified {encoded:,} frames at indices 0 through {total - 1}.")
+PY
