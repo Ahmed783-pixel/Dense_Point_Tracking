@@ -34,3 +34,7 @@ Project/
 ├── style.css                    # Webpage styling
 └── README.txt                   # Project documentation
 ```
+## Architecture 
+<img width="2280" height="980" alt="motion_transformer_graph" src="https://github.com/user-attachments/assets/fa7714c9-fdb2-48b0-adb9-6f59f6cc2703" />
+
+
