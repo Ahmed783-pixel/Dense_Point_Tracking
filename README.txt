@@ -5,3 +5,31 @@ In this directory, you'll find the entire GraSP dataset with all frames sampled 
 - The corresponding annotations are stored in the "annotations" directory. This directory also contains a README file with further details on annotation format.
 
 - We also offer the lighter dataset, the raw videos, and the raw frames. Check the other links in the repo. 
+
+## Project Folder Structure
+
+```text
+Project/
+├── Alltracker/                  # Dense point tracking framework
+├── annotations/                 # Surgical phase annotations
+├── case004_frames/              # Extracted surgical video frames
+├── __pycache__/                 # Python-generated cache files
+│
+├── annotations.tar.gz           # Compressed annotation dataset
+├── CASE004.mp4                  # Input surgical video
+│
+├── clip_handler.py              # Video clip extraction and processing
+├── construct_video              # Video reconstruction
+├── lookup_builder.py            # Dataset lookup and indexing
+├── motion_tokens.py             # Motion token generation
+├── phase_model.py               # Surgical phase classification architecture
+├── plot_motion_group.py         # Motion group visualization
+├── train_phase.py               # Model training and optimization
+│
+├── Model Train.ipynb            # Model training and evaluation notebook
+├── motion_data_create.ipynb     # Motion dataset generation notebook
+│
+├── index.html                   # Project webpage
+├── style.css                    # Webpage styling
+└── README.txt                   # Project documentation
+```
