@@ -1,12 +1,9 @@
 """Load the official AllTracker checkpoint onto CUDA."""
 
-import sys
 
 import torch
 from huggingface_hub import hf_hub_download
 
-repo_dir = "/home/ubuntu/myspace/Alltracker"
-sys.path.insert(0, repo_dir)
 
 from nets.alltracker import Net
 

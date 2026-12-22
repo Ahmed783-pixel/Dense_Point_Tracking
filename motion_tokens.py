@@ -4,27 +4,12 @@ import torch
 from torch import nn
 
 
-def split_case_clips(clips, frame_count, train_fraction=0.8):
-    """Split one surgery chronologically, keeping train/test frames disjoint."""
-    if clips["video_id"].nunique() != 1:
-        raise ValueError("This split expects clips from one surgery.")
-    if not 0 < train_fraction < 1:
-        raise ValueError("train_fraction must be between 0 and 1.")
-
-    cutoff = int(frame_count * train_fraction)
-    train = clips.loc[clips["end_frame"] < cutoff].copy()
-    test = clips.loc[clips["start_frame"] >= cutoff].copy()
-    if train.empty or test.empty:
-        raise ValueError("The cutoff produced an empty train or test split.")
-    return train, test
-
-
 def load_motion_features(path, stride=16):
     """Read one planar clip and return features [M, 5] and valid mask [M]."""
     if stride < 1:
         raise ValueError("stride must be positive.")
 
-    df = pq.read_table(path, columns=[
+    df = pq.read_table(path, page_checksum_verification=True, columns=[
         "pixel_x", "pixel_y", "valid", "dx_mm", "dy_mm",
         "azimuth_deg", "speed_xy_mm_s",
     ]).to_pandas()

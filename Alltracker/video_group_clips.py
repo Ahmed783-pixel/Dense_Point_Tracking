@@ -40,3 +40,18 @@ def iter_group_clips(video_path, boundary_indices, size=(248, 512)):
                 group += 1
     finally:
         cap.release()
+
+def load_frame_clip(frame_paths, size=(504, 1024)):
+    """Read ordered original JPEGs; retain full-resolution RGB endpoints for HyDeN."""
+    height, width = size
+    frames, endpoints = [], []
+    for i, path in enumerate(frame_paths):
+        bgr = cv2.imread(str(path))
+        if bgr is None:
+            raise ValueError(f"Unreadable JPEG: {path}")
+        rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+        if i in (0, len(frame_paths) - 1):
+            endpoints.append(rgb)
+        frames.append(cv2.resize(rgb, (width, height), interpolation=cv2.INTER_LINEAR))
+    clip = torch.from_numpy(np.stack(frames)).permute(0, 3, 1, 2)
+    return clip.unsqueeze(0).float(), endpoints

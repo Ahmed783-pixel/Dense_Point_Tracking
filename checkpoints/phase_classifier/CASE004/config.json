@@ -1,0 +1,26 @@
+{
+  "TRAIN_CASE": "CASE004",
+  "NUM_TRAIN_CLIPS": 1000,
+  "PHASE_IDS": [
+    0,
+    1,
+    2
+  ],
+  "CLIP_LENGTH": 16,
+  "ALLOW_INFERRED_LABELS": true,
+  "RANDOM_SEED": 42,
+  "TRACKER_HEIGHT": 504,
+  "TRACKER_WIDTH": 1024,
+  "TOKEN_STRIDE": 16,
+  "BATCH_SIZE": 2,
+  "LEARNING_RATE": 0.0001,
+  "USE_CLASS_WEIGHTS": true,
+  "FRAME_ID_RATES": {},
+  "EPOCHS": 5,
+  "phase_to_index": {
+    "0": 0,
+    "1": 1,
+    "2": 2
+  },
+  "manifest_sha256": "a4e61968bb24fd62d279c124f04dad43bebc705ffbb4714e8004e8f1b8ebd5e5"
+}

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if [[ $# == 0 ]]; then set -- bash; fi
+opts=(-i)
+if [[ -t 0 && -t 1 ]]; then opts+=(-t); fi
+engine=(docker)
+if ! docker info >/dev/null 2>&1; then engine=(sudo -n docker); fi
+exec "${engine[@]}" exec "${opts[@]}" -w /workspace/Project robotics-cv-v4 "$@"

@@ -1,8 +1,9 @@
 python - <<'PY'
 from pathlib import Path
-import subprocess
+import subprocess, shutil
+from imageio_ffmpeg import get_ffmpeg_exe
 
-frames_dir = Path("~/Downloads/GraSP_30fps/case004_frames").expanduser()
+frames_dir = Path("case004_frames").expanduser()
 output = frames_dir.parent / "CASE004.mp4"
 
 # Index original JPEGs by their numeric frame IDs.
@@ -25,7 +26,7 @@ print(f"Missing indices to fill: {total - len(frames):,}")
 print(f"Output: {output}", flush=True)
 
 cmd = [
-    "ffmpeg", "-n", "-hide_banner", "-loglevel", "error", "-stats",
+    shutil.which("ffmpeg") or get_ffmpeg_exe(), "-n", "-hide_banner", "-loglevel", "error", "-stats",
     "-f", "image2pipe", "-framerate", "30", "-c:v", "mjpeg", "-i", "pipe:0",
     "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p",
     "-movflags", "+faststart", str(output),
@@ -41,11 +42,10 @@ with subprocess.Popen(cmd, stdin=subprocess.PIPE) as proc:
         raise SystemExit("FFmpeg failed; the output may be incomplete.")
 
 # Verify the MP4 contains one frame for every original timeline index.
-encoded = int(subprocess.check_output([
-    "ffprobe", "-v", "error", "-select_streams", "v:0",
-    "-show_entries", "stream=nb_frames", "-of", "csv=p=0", str(output),
-], text=True).strip())
-
+import cv2
+cap = cv2.VideoCapture(str(output))
+encoded = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+cap.release()
 if encoded != total:
     raise SystemExit(f"Frame count mismatch: expected {total}, found {encoded}")
 
